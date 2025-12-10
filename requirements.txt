@@ -1,0 +1,3 @@
+# Ejemplo de dependencias si se necesitaran herramientas externas de testing/calidad
+# pytest
+# coverage

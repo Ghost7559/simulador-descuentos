@@ -1,0 +1,41 @@
+name: Pipeline Descuento CI/CD
+
+# Disparadores: Se ejecuta en push a main/develop y en pull requests a main
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    # Se ejecuta en el sistema operativo Ubuntu más reciente
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 1. Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          
+      - name: 3. Instalar dependencias
+        # Asumiendo que existe un requirements.txt para dependencias externas
+        run: pip install -r requirements.txt
+        
+      - name: 4. Ejecutar pruebas unitarias
+        run: python3 -m unittest descuentos.test_descuento
+        
+      # Esta sección se puede expandir para integración con SonarQube, etc.
+      # - name: Generar Reporte de Cobertura (Opcional)
+      #   run: coverage run -m unittest descuentos.test_descuento
+
+      - name: 5. Simular despliegue a Producción (CD)
+        run: |
+          echo "Despliegue simulado: Aplicación lista para producción."
+          echo "Se desplegaría a AWS/GCP/Azure."
